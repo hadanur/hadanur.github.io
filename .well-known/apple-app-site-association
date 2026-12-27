@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["L24C9CN3G6.com.avp3gaming.avp3game"],
+        "components": [
+          { "/": "/davet*", "comment": "AVP3Game invite: /davet?from=NICK" }
+        ]
+      }
+    ]
+  }
+}

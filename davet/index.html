@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AVP3Game</title>
+<style>
+  :root { --bg: #141019; --panel: #1f1a2b; --ink: #f4f1e6; --dim: #a9a2bd; --accent: #ffd24a; --orange: #e8742c; --edge: #0b0910; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font: 16px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace; min-height: 100vh;
+         display: flex; align-items: center; justify-content: center; padding: 16px;
+         background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 24px); }
+  main { width: 100%; max-width: 420px; background: var(--panel); padding: 20px 18px 16px; text-align: center;
+         box-shadow: 0 -4px 0 var(--edge), 0 4px 0 var(--edge), -4px 0 0 var(--edge), 4px 0 0 var(--edge),
+                     0 8px 0 rgba(0,0,0,.35); }
+  svg { width: 64px; height: 64px; image-rendering: pixelated; }
+  h1 { font-size: 22px; margin: 10px 0 4px; letter-spacing: 1px; color: var(--accent); text-transform: uppercase; }
+  .game { margin: 0 0 14px; color: var(--dim); font-size: 14px; }
+  .open { display: block; width: 100%; margin: 6px 0 14px; padding: 14px 10px; border: 0; cursor: pointer;
+          font: inherit; font-size: 20px; font-weight: bold; text-transform: uppercase; text-decoration: none;
+          color: #1b1206; background: var(--accent);
+          box-shadow: 0 -3px 0 var(--edge), 0 3px 0 var(--edge), -3px 0 0 var(--edge), 3px 0 0 var(--edge), inset 0 -4px 0 #c99a1e; }
+  .open:active { transform: translateY(2px); box-shadow: 0 -3px 0 var(--edge), 0 3px 0 var(--edge), -3px 0 0 var(--edge), 3px 0 0 var(--edge); }
+  .stores { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 4px 0 10px; }
+  .stores a { flex: 1 1 140px; padding: 10px 8px; color: var(--ink); text-decoration: none; background: #2c2540;
+              box-shadow: 0 -2px 0 var(--edge), 0 2px 0 var(--edge), -2px 0 0 var(--edge), 2px 0 0 var(--edge); }
+  .note { color: var(--dim); font-size: 12px; margin: 8px 0 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+    <rect x="5" y="1" width="6" height="1" fill="#0b0910"/><rect x="3" y="2" width="2" height="1" fill="#0b0910"/>
+    <rect x="11" y="2" width="2" height="1" fill="#0b0910"/><rect x="2" y="3" width="1" height="2" fill="#0b0910"/>
+    <rect x="13" y="3" width="1" height="2" fill="#0b0910"/><rect x="1" y="5" width="1" height="6" fill="#0b0910"/>
+    <rect x="14" y="5" width="1" height="6" fill="#0b0910"/><rect x="2" y="11" width="1" height="2" fill="#0b0910"/>
+    <rect x="13" y="11" width="1" height="2" fill="#0b0910"/><rect x="3" y="13" width="2" height="1" fill="#0b0910"/>
+    <rect x="11" y="13" width="2" height="1" fill="#0b0910"/><rect x="5" y="14" width="6" height="1" fill="#0b0910"/>
+    <rect x="5" y="2" width="6" height="12" fill="#e8742c"/><rect x="3" y="3" width="10" height="10" fill="#e8742c"/>
+    <rect x="2" y="5" width="12" height="6" fill="#e8742c"/><rect x="5" y="3" width="2" height="2" fill="#f59a54"/>
+    <rect x="7" y="2" width="1" height="12" fill="#0b0910"/><rect x="2" y="7" width="12" height="1" fill="#0b0910"/>
+    <rect x="4" y="3" width="1" height="2" fill="#0b0910"/><rect x="3" y="5" width="1" height="5" fill="#0b0910"/>
+    <rect x="4" y="10" width="1" height="3" fill="#0b0910"/><rect x="10" y="3" width="1" height="2" fill="#0b0910"/>
+    <rect x="11" y="5" width="1" height="5" fill="#0b0910"/><rect x="10" y="10" width="1" height="3" fill="#0b0910"/>
+  </svg>
+  <h1 id="title">AVP3Game</h1>
+  <p class="game" id="game">Tam saha piksel basketbol</p>
+  <a class="open" id="open" href="#" hidden>Oyunu aç</a>
+  <div class="stores">
+    <a id="appstore" href="https://apps.apple.com/app/id6852522041">App Store</a>
+    <a id="play" href="https://play.google.com/store/apps/details?id=com.avp3gaming.avp3game">Google Play</a>
+  </div>
+  <p class="note" id="note">Mağaza sayfaları oyun yayımlanınca açılacak.</p>
+</main>
+<script>
+(function () {
+  var PKG = "com.avp3gaming.avp3game";
+  var APP_STORE = document.getElementById("appstore").href;
+  var PLAY = document.getElementById("play").href;
+  var tr = (navigator.language || "").toLowerCase().indexOf("tr") === 0;
+  var from = "";
+  try { from = (new URLSearchParams(location.search).get("from") || "").trim().slice(0, 16); } catch (e) {}
+  var t = tr ? {
+    title: from ? from + " seni AVP3Game'e çağırıyor!" : "AVP3Game'e davetlisin!",
+    game: "Tam saha piksel basketbol: 2v2 ve 3v3",
+    open: "Oyunu aç",
+    note: "Mağaza sayfaları oyun yayımlanınca açılacak."
+  } : {
+    title: from ? from + " invites you to AVP3Game!" : "You're invited to AVP3Game!",
+    game: "Full-court pixel basketball: 2v2 and 3v3",
+    open: "Open the game",
+    note: "The store pages will open once the game is published."
+  };
+  document.documentElement.lang = tr ? "tr" : "en";
+  document.title = t.title;
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("game").textContent = t.game;
+  document.getElementById("note").textContent = t.note;
+  var open = document.getElementById("open");
+  open.textContent = t.open;
+  var q = "davet?from=" + encodeURIComponent(from);
+  var ua = navigator.userAgent || "";
+  if (/Android/i.test(ua)) {
+    // installed: the game opens; not installed: Chrome goes to the Play Store page
+    open.href = "intent://" + q + "#Intent;scheme=avp3game;package=" + PKG +
+      ";S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
+    open.hidden = false;
+  } else if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    open.href = "avp3game://" + q;
+    open.hidden = false;
+    open.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var started = Date.now();
+      location.href = open.href;              // installed: the game opens and this page goes to the background
+      setTimeout(function () {
+        if (!document.hidden && Date.now() - started < 2500) location.href = APP_STORE;
+      }, 1500);
+    });
+  }
+})();
+</script>
+</body>
+</html>

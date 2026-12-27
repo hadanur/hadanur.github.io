@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.avp3gaming.avp3game",
+      "sha256_cert_fingerprints": [
+        "45:F4:A6:FC:4F:A9:F0:F9:02:9D:5F:B1:2D:A6:2B:AA:BB:0D:71:46:CC:EC:52:4A:67:E5:28:02:C0:AA:68:92"
+      ]
+    }
+  }
+]
