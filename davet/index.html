@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>AVP3Game</title>
+<title>Pocket Bucket</title>
 <style>
   :root { --bg: #141019; --panel: #1f1a2b; --ink: #f4f1e6; --dim: #a9a2bd; --accent: #ffd24a; --orange: #e8742c; --edge: #0b0910; }
   * { box-sizing: border-box; }
@@ -46,7 +46,7 @@
     <rect x="4" y="10" width="1" height="3" fill="#0b0910"/><rect x="10" y="3" width="1" height="2" fill="#0b0910"/>
     <rect x="11" y="5" width="1" height="5" fill="#0b0910"/><rect x="10" y="10" width="1" height="3" fill="#0b0910"/>
   </svg>
-  <h1 id="title">AVP3Game</h1>
+  <h1 id="title">Pocket Bucket</h1>
   <p class="game" id="game">Tam saha piksel basketbol</p>
   <a class="open" id="open" href="#" hidden>Oyunu aç</a>
   <div class="stores">
@@ -64,12 +64,12 @@
   var from = "";
   try { from = (new URLSearchParams(location.search).get("from") || "").trim().slice(0, 16); } catch (e) {}
   var t = tr ? {
-    title: from ? from + " seni AVP3Game'e çağırıyor!" : "AVP3Game'e davetlisin!",
+    title: from ? from + " seni Pocket Bucket'a çağırıyor!" : "Pocket Bucket'a davetlisin!",
     game: "Tam saha piksel basketbol: 2v2 ve 3v3",
     open: "Oyunu aç",
     note: "Mağaza sayfaları oyun yayımlanınca açılacak."
   } : {
-    title: from ? from + " invites you to AVP3Game!" : "You're invited to AVP3Game!",
+    title: from ? from + " invites you to Pocket Bucket!" : "You're invited to Pocket Bucket!",
     game: "Full-court pixel basketball: 2v2 and 3v3",
     open: "Open the game",
     note: "The store pages will open once the game is published."
