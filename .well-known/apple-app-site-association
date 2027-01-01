@@ -2,9 +2,66 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["L24C9CN3G6.com.avp3gaming.avp3game"],
+        "appIDs": [
+          "L24C9CN3G6.com.avp3gaming.avp3game"
+        ],
         "components": [
-          { "/": "/davet*", "comment": "AVP3Game invite: /davet?from=NICK" }
+          {
+            "/": "/davet",
+            "comment": "Pocket Bucket invite: /davet?from=NICK"
+          },
+          {
+            "/": "/davet/*",
+            "comment": "Pocket Bucket invite: /davet?from=NICK (GitHub Pages' folder form)"
+          },
+          {
+            "/": "/lobi",
+            "comment": "Pocket Bucket lobby invite: /lobi?k=CODE"
+          },
+          {
+            "/": "/lobi/*",
+            "comment": "Pocket Bucket lobby invite: /lobi?k=CODE (GitHub Pages' folder form)"
+          },
+          {
+            "/": "/kulup",
+            "comment": "Pocket Bucket club: /kulup?t=TAG[&k=CODE]"
+          },
+          {
+            "/": "/kulup/*",
+            "comment": "Pocket Bucket club: /kulup?t=TAG[&k=CODE] (GitHub Pages' folder form)"
+          },
+          {
+            "/": "/oyuncu",
+            "comment": "Pocket Bucket player card: /oyuncu?u=username"
+          },
+          {
+            "/": "/oyuncu/*",
+            "comment": "Pocket Bucket player card: /oyuncu?u=username (GitHub Pages' folder form)"
+          },
+          {
+            "/": "/mac",
+            "comment": "Pocket Bucket match summary: /mac?id=MATCHID"
+          },
+          {
+            "/": "/mac/*",
+            "comment": "Pocket Bucket match summary: /mac?id=MATCHID (GitHub Pages' folder form)"
+          },
+          {
+            "/": "/an",
+            "comment": "Pocket Bucket shared highlight: /an?id=MOMENTID"
+          },
+          {
+            "/": "/an/*",
+            "comment": "Pocket Bucket shared highlight: /an?id=MOMENTID (GitHub Pages' folder form)"
+          },
+          {
+            "/": "/haber",
+            "comment": "Pocket Bucket announcement: /haber?id=ID"
+          },
+          {
+            "/": "/haber/*",
+            "comment": "Pocket Bucket announcement: /haber?id=ID (GitHub Pages' folder form)"
+          }
         ]
       }
     ]
